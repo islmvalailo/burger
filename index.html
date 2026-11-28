@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMM Burger — меню</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#"><span class="logo-mark">MMM</span><span><b>MMM Burger</b><small>FAST FOOD MENU</small></span></a>
+  <button class="open-cart" id="openCart">🛒 Корзина <b id="headerCount">0</b></button>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">СВЕЖЕЕ • ВКУСНО • СЫТНО</span>
+    <h1>Выбирай любимое <em>♡</em></h1>
+    <p>Твоё любимое меню MMM Burger</p>
+  </section>
+
+  <nav class="filters" id="filters">
+    <button class="filter active" data-filter="all">Все</button>
+    <button class="filter" data-filter="pizza">Пицца</button>
+    <button class="filter" data-filter="burger">Бургеры</button>
+    <button class="filter" data-filter="lavash">Лаваш</button>
+    <button class="filter" data-filter="chicken">Чикен</button>
+    <button class="filter" data-filter="nuggets">Наггетсы</button>
+    <button class="filter" data-filter="snacks">Закуски</button>
+    <button class="filter" data-filter="drinks">Напитки</button>
+    <button class="filter" data-filter="dessert">Десерты</button>
+  </nav>
+
+  <div class="search-wrap"><input id="search" type="search" placeholder="Поиск по меню..."></div>
+  <section class="products" id="products"></section>
+  <p class="empty hidden" id="empty">Ничего не найдено.</p>
+</main>
+
+<footer><b>MMM Burger</b><p>Спасибо, что выбираете нас!</p></footer>
+
+<button class="wa-float" id="quickWhatsApp" title="WhatsApp" aria-label="WhatsApp">☎</button>
+<button class="cart-bar" id="bottomCart"><span>🛒 Моя корзина</span><b id="barTotal">0 ₸</b><i id="barCount">0</i></button>
+
+<div class="shade hidden" id="shade"></div>
+
+<section class="food-modal hidden" id="foodModal" role="dialog" aria-modal="true">
+  <button class="x close-all" aria-label="Закрыть">×</button>
+  <img id="detailImage" src="" alt="">
+  <div class="detail">
+    <small id="detailCategory"></small>
+    <h2 id="detailName"></h2>
+    <p id="detailDesc"></p>
+    <div class="detail-row"><b>Состав:</b><span id="detailIngredients"></span></div>
+    <div class="detail-row"><b>Подача:</b><span id="detailServing"></span></div>
+    <label class="gift"><input type="checkbox" id="gift"> 🎁 Добавить подарочную упаковку</label>
+    <input class="gift-message hidden" id="giftMessage" placeholder="Текст открытки (необязательно)">
+    <div class="detail-actions"><strong id="detailPrice"></strong><button class="yellow-btn" id="addDetail">Добавить в корзину</button></div>
+  </div>
+</section>
+
+<aside class="cart-panel hidden" id="cartPanel">
+  <div class="cart-title"><div><small>ВАШ ВЫБОР</small><h2>Корзина</h2></div><button class="x close-all">×</button></div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="checkout">
+    <div class="sum"><span>Итого</span><b id="total">0 ₸</b></div>
+    <label>Ваше имя <small>(необязательно)</small><input id="buyerName" placeholder="Как к вам обращаться?"></label>
+    <label>Адрес доставки <small>(если нужна доставка)</small><input id="buyerAddress" placeholder="Укажите адрес"></label>
+    <label>Пожелание <small>(необязательно)</small><textarea id="buyerNote" rows="2" placeholder="Например: без лука, позвоните при доставке..."></textarea></label>
+    <button class="yellow-btn send-btn" id="sendOrder" disabled>Отправить заказ в WhatsApp ↗</button>
+    <p class="hint" id="cartHint">Добавьте блюда, чтобы оформить заказ.</p>
+    <small class="fineprint">Список блюд и сумма сформируются автоматически. Имя и адрес можно заполнить по желанию.</small>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
